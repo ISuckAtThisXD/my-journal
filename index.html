@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eee8ff">
+  <meta name="description" content="A private, offline-first personal journal and life tracker.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>My Journal · Write, Track, Grow</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="./assets/icon.svg" alt="" class="brand-icon">
+        <div><strong>My Journal</strong><span>Write · Track · Grow</span></div>
+      </div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-symbol">⌂</span>Home</button>
+        <button class="nav-item" data-view="journal"><span class="nav-symbol">▤</span>Journal</button>
+        <button class="nav-item" data-view="track"><span class="nav-symbol">◷</span>Life tracker</button>
+        <button class="nav-item" data-view="reviews"><span class="nav-symbol">▥</span>Reviews</button>
+        <button class="nav-item" data-view="settings"><span class="nav-symbol">⚙</span>Settings</button>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span><span id="side-status">Local and private</span></div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="mobile-brand"><img src="./assets/icon.svg" alt=""><strong>My Journal</strong></div>
+        <div class="topbar-date" id="topbar-date"></div>
+        <div class="topbar-actions">
+          <span id="network-status" class="network-chip"><i></i><span>Ready</span></span>
+          <button class="icon-button" id="theme-toggle" aria-label="Toggle dark theme" title="Toggle theme">☾</button>
+        </div>
+      </header>
+      <div id="offline-ready-banner" class="offline-ready-banner" hidden><strong>Offline-ready</strong><span>You can keep writing and tracking. Changes stay on this device.</span></div>
+      <main id="main-content" tabindex="-1"></main>
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="bottom-item active" data-view="home"><span>⌂</span><small>Home</small></button>
+        <button class="bottom-item" data-view="journal"><span>▤</span><small>Journal</small></button>
+        <button class="bottom-item" data-view="track"><span>◷</span><small>Track</small></button>
+        <button class="bottom-item" data-view="reviews"><span>▥</span><small>Reviews</small></button>
+        <button class="bottom-item" data-view="settings"><span>⚙</span><small>More</small></button>
+      </nav>
+    </div>
+  </div>
+
+  <section id="loading-screen" class="gate-screen">
+    <div class="gate-card loading-card"><img src="./assets/icon.svg" alt="" class="gate-icon"><h1>My Journal</h1><p>Opening your private space…</p><div class="loader"></div></div>
+  </section>
+
+  <section id="pin-screen" class="gate-screen" hidden>
+    <div class="gate-card pin-card">
+      <img src="./assets/icon.svg" alt="" class="gate-icon">
+      <p class="eyebrow">YOUR PRIVATE SPACE</p>
+      <h1 id="pin-title">Unlock your journal</h1>
+      <p id="pin-description" class="muted">Enter your PIN to decrypt your local journal.</p>
+      <form id="pin-form">
+        <label class="field-label" for="pin-input">PIN</label>
+        <input id="pin-input" class="input pin-input" type="password" inputmode="numeric" pattern="[0-9]*" minlength="4" maxlength="12" autocomplete="current-password" required>
+        <p id="pin-error" class="form-error" role="alert"></p>
+        <button class="button primary full" type="submit">Unlock journal</button>
+      </form>
+      <p class="tiny-note">Your data stays on this device. There is no account or cloud sync.</p>
+    </div>
+  </section>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <div id="update-banner" class="update-banner" hidden><span>An app update is ready.</span><button id="apply-update" class="button small primary">Refresh</button></div>
+  <input id="restore-file" type="file" accept="application/json,.json" hidden>
+</body>
+</html>

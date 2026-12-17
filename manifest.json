@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "My Journal – Write, Track, Grow",
+  "short_name": "My Journal",
+  "description": "A private offline personal journal and life tracker.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f8f5ff",
+  "theme_color": "#eee8ff",
+  "categories": ["lifestyle", "productivity", "health"],
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
